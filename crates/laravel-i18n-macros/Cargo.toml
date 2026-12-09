@@ -1,0 +1,22 @@
+[package]
+name = "laravel-i18n-macros"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Procedural macros for laravel-i18n: the compile-time checked t! macro and embed!."
+license = "MIT"
+repository = "https://github.com/Majkie/laravel-i18n-rust"
+homepage = "https://github.com/Majkie/laravel-i18n-rust"
+documentation = "https://docs.rs/laravel-i18n"
+keywords = ["laravel", "i18n", "localization", "translation"]
+categories = ["internationalization", "localization"]
+include = ["src/**", "Cargo.toml", "LICENSE.md"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+serde_json = "1"
+syn = { version = "2", features = ["full"] }

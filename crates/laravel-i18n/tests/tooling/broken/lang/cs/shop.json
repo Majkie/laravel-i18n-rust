@@ -1,0 +1,9 @@
+{
+    "greeting": "Ahoj, :nam",
+    "items": ":count položka|:count položek",
+    "unused": "Tohle nikdo nečte",
+    "status": {
+        "pending": "Čeká"
+    },
+    "renamed": "Starý klíč"
+}

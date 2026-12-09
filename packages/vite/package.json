@@ -1,0 +1,47 @@
+{
+    "name": "@laravel-i18n/vite",
+    "version": "0.1.0",
+    "description": "Vite plugin for laravel-i18n: language chunks from lang/, tree-shaken to the keys your pages use.",
+    "keywords": [
+        "i18n",
+        "laravel",
+        "laravel-rust",
+        "localization",
+        "translation",
+        "vite",
+        "vite-plugin"
+    ],
+    "homepage": "https://github.com/Majkie/laravel-i18n-rust#readme",
+    "bugs": "https://github.com/Majkie/laravel-i18n-rust/issues",
+    "license": "MIT",
+    "author": "Mikey",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Majkie/laravel-i18n-rust.git",
+        "directory": "packages/vite"
+    },
+    "files": [
+        "dist"
+    ],
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json && node ../../scripts/rewrite-declarations.mjs dist",
+        "prepack": "npm run build"
+    },
+    "dependencies": {
+        "@laravel-i18n/core": "0.1.0",
+        "magic-string": "^0.30.21"
+    },
+    "peerDependencies": {
+        "vite": ">=7.0.0"
+    }
+}

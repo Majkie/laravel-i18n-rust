@@ -1,0 +1,48 @@
+{
+    "name": "@laravel-i18n/react",
+    "version": "0.1.0",
+    "description": "React bindings for laravel-i18n.",
+    "keywords": [
+        "i18n",
+        "inertia",
+        "laravel",
+        "laravel-rust",
+        "localization",
+        "react",
+        "translation"
+    ],
+    "homepage": "https://github.com/Majkie/laravel-i18n-rust#readme",
+    "bugs": "https://github.com/Majkie/laravel-i18n-rust/issues",
+    "license": "MIT",
+    "author": "Mikey",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Majkie/laravel-i18n-rust.git",
+        "directory": "packages/react"
+    },
+    "files": [
+        "dist"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json && node ../../scripts/rewrite-declarations.mjs dist",
+        "prepack": "npm run build"
+    },
+    "dependencies": {
+        "@laravel-i18n/core": "0.1.0"
+    },
+    "peerDependencies": {
+        "@inertiajs/react": "^3.0.0",
+        "react": "^19.0.0"
+    }
+}

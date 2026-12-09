@@ -1,0 +1,9 @@
+{
+    "welcome": "Vítejte",
+    "greeting": "Ahoj, :name",
+    "apples": ":count jablko|:count jablka|:count jablek",
+    "nested": {
+        "title": "Vnořený nadpis"
+    },
+    "email_required": "Zadejte prosím svůj e-mail."
+}

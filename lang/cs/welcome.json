@@ -1,0 +1,13 @@
+{
+    "meta": {
+        "title": "Vítejte",
+        "description": "Aplikace v Laravelu pro Rust, lokalizovaná pomocí laravel-i18n."
+    },
+    "heading": "Pojďme začít",
+    "intro": "Možností je spousta, doporučujeme začít těmito:",
+    "documentation": "Přečtěte si dokumentaci",
+    "explore": "Prozkoumejte Laravel Rust",
+    "deploy": "Nasadit",
+    "version": "Laravel Rust v:version",
+    "language": "Jazyk"
+}

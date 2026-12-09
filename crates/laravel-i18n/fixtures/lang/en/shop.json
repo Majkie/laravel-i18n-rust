@@ -1,0 +1,13 @@
+{
+    "title": "Shop",
+    "greeting": "Hello, :name",
+    "owner": ":Store by :OWNER",
+    "items": ":count item|:count items",
+    "ranges": "{0} Nothing|[1,*] :count things",
+    "quote": "It's :name's",
+    "nested": {
+        "deep": {
+            "key": "Deep"
+        }
+    }
+}

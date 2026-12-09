@@ -1,0 +1,43 @@
+{
+    "name": "@laravel-i18n/core",
+    "version": "0.1.0",
+    "description": "The framework-agnostic runtime of laravel-i18n: the message formatter, the locale store and the language chunk loader.",
+    "keywords": [
+        "i18n",
+        "laravel",
+        "laravel-rust",
+        "localization",
+        "translation"
+    ],
+    "homepage": "https://github.com/Majkie/laravel-i18n-rust#readme",
+    "bugs": "https://github.com/Majkie/laravel-i18n-rust/issues",
+    "license": "MIT",
+    "author": "Mikey",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Majkie/laravel-i18n-rust.git",
+        "directory": "packages/core"
+    },
+    "files": [
+        "dist"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./compile": {
+            "types": "./dist/compile.d.ts",
+            "default": "./dist/compile.js"
+        }
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json && node ../../scripts/rewrite-declarations.mjs dist",
+        "prepack": "npm run build"
+    }
+}

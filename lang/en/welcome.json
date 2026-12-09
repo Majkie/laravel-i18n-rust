@@ -1,0 +1,13 @@
+{
+    "meta": {
+        "title": "Welcome",
+        "description": "A Laravel for Rust application, localized with laravel-i18n."
+    },
+    "heading": "Let's get started",
+    "intro": "With so many options available to you, we suggest you start with the following:",
+    "documentation": "Read the documentation",
+    "explore": "Explore Laravel Rust",
+    "deploy": "Deploy now",
+    "version": "Laravel Rust v:version",
+    "language": "Language"
+}

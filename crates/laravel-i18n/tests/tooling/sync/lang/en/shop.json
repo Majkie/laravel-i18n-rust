@@ -1,0 +1,7 @@
+{
+    "title": "Shop",
+    "status": {
+        "pending": "Pending",
+        "paid": "Paid"
+    }
+}

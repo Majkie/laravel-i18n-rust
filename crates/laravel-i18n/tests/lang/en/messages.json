@@ -1,0 +1,10 @@
+{
+    "welcome": "Welcome",
+    "greeting": "Hello, :name",
+    "apples": ":count apple|:count apples",
+    "only_english": "Only in English",
+    "nested": {
+        "title": "Nested title"
+    },
+    "email_required": "Please enter your email address."
+}

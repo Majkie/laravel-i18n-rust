@@ -1,0 +1,49 @@
+{
+    "name": "@laravel-i18n/svelte",
+    "version": "0.1.0",
+    "description": "Svelte bindings for laravel-i18n.",
+    "keywords": [
+        "i18n",
+        "inertia",
+        "laravel",
+        "laravel-rust",
+        "localization",
+        "svelte",
+        "translation"
+    ],
+    "homepage": "https://github.com/Majkie/laravel-i18n-rust#readme",
+    "bugs": "https://github.com/Majkie/laravel-i18n-rust/issues",
+    "license": "MIT",
+    "author": "Mikey",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Majkie/laravel-i18n-rust.git",
+        "directory": "packages/svelte"
+    },
+    "files": [
+        "dist"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/index.svelte.d.ts",
+            "svelte": "./dist/index.svelte.js",
+            "default": "./dist/index.svelte.js"
+        }
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json && node ../../scripts/rewrite-declarations.mjs dist",
+        "prepack": "npm run build"
+    },
+    "dependencies": {
+        "@laravel-i18n/core": "0.1.0"
+    },
+    "peerDependencies": {
+        "@inertiajs/svelte": "^3.0.0",
+        "svelte": "^5.0.0"
+    }
+}

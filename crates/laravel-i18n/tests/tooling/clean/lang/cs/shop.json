@@ -1,0 +1,6 @@
+{
+    "title": "Obchod",
+    "greeting": "Ahoj, :Name",
+    "items": ":count položka|:count položky|:count položek",
+    "ranges": "{0} Nic|[1,*] Něco"
+}

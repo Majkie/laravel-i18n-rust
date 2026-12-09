@@ -1,0 +1,429 @@
+[
+    {
+        "description": "a message without placeholders is returned as written",
+        "locale": "en",
+        "message": "Welcome back",
+        "parameters": {},
+        "expected": "Welcome back"
+    },
+    {
+        "description": "a lowercase placeholder is replaced by the value as given",
+        "locale": "en",
+        "message": "Hello, :name",
+        "parameters": { "name": "taylor" },
+        "expected": "Hello, taylor"
+    },
+    {
+        "description": "a capitalised placeholder capitalises the first letter of the value",
+        "locale": "en",
+        "message": ":Name signed in",
+        "parameters": { "name": "taylor" },
+        "expected": "Taylor signed in"
+    },
+    {
+        "description": "an upper-cased placeholder upper-cases the whole value",
+        "locale": "en",
+        "message": "WELCOME, :NAME",
+        "parameters": { "name": "taylor" },
+        "expected": "WELCOME, TAYLOR"
+    },
+    {
+        "description": "capitalisation handles letters outside ASCII",
+        "locale": "cs",
+        "message": ":Name se přihlásila",
+        "parameters": { "name": "šárka" },
+        "expected": "Šárka se přihlásila"
+    },
+    {
+        "description": "upper-casing handles letters outside ASCII",
+        "locale": "cs",
+        "message": "Ahoj :NAME",
+        "parameters": { "name": "šárka" },
+        "expected": "Ahoj ŠÁRKA"
+    },
+    {
+        "description": "the same placeholder may appear more than once",
+        "locale": "en",
+        "message": ":name, :name, :name",
+        "parameters": { "name": "go" },
+        "expected": "go, go, go"
+    },
+    {
+        "description": "several placeholders are replaced independently",
+        "locale": "en",
+        "message": ":user commented on :post",
+        "parameters": { "user": "Ada", "post": "Engines" },
+        "expected": "Ada commented on Engines"
+    },
+    {
+        "description": "placeholder names may contain underscores and digits",
+        "locale": "en",
+        "message": "Dear :first_name :last_name2",
+        "parameters": { "first_name": "Ada", "last_name2": "Lovelace" },
+        "expected": "Dear Ada Lovelace"
+    },
+    {
+        "description": "numbers are formatted as written",
+        "locale": "en",
+        "message": "Total: :amount",
+        "parameters": { "amount": 12.5 },
+        "expected": "Total: 12.5"
+    },
+    {
+        "description": "a missing parameter leaves its placeholder untouched",
+        "locale": "en",
+        "message": "Hello, :name",
+        "parameters": {},
+        "expected": "Hello, :name"
+    },
+    {
+        "description": "a colon followed by an unknown name stays as written",
+        "locale": "en",
+        "message": "Ratio a:b for :name",
+        "parameters": { "name": "Ada" },
+        "expected": "Ratio a:b for Ada"
+    },
+    {
+        "description": "a colon followed by digits or a space is not a placeholder",
+        "locale": "en",
+        "message": "Note: the meeting starts at 10:30",
+        "parameters": { "note": "ignored" },
+        "expected": "Note: the meeting starts at 10:30"
+    },
+    {
+        "description": "a trailing colon stays as written",
+        "locale": "en",
+        "message": "Your name:",
+        "parameters": {},
+        "expected": "Your name:"
+    },
+    {
+        "description": "a placeholder ends at the first character that cannot be part of a name",
+        "locale": "en",
+        "message": ":name's profile, :name:",
+        "parameters": { "name": "Ada" },
+        "expected": "Ada's profile, Ada:"
+    },
+    {
+        "description": "a doubled colon keeps the first colon",
+        "locale": "en",
+        "message": "Scope ::name",
+        "parameters": { "name": "users" },
+        "expected": "Scope :users"
+    },
+    {
+        "description": "a placeholder name is matched in full, not by prefix",
+        "locale": "en",
+        "message": ":names and :name",
+        "parameters": { "name": "one", "names": "many" },
+        "expected": "many and one"
+    },
+    {
+        "description": "a placeholder inside a value is not replaced again",
+        "locale": "en",
+        "message": ":first then :second",
+        "parameters": { "first": ":second", "second": "two" },
+        "expected": ":second then two"
+    },
+    {
+        "description": "a message with plural forms is returned whole when no count is given",
+        "locale": "en",
+        "message": "apple|apples",
+        "parameters": {},
+        "expected": "apple|apples"
+    },
+    {
+        "description": "placeholders are still replaced in a plural message without a count",
+        "locale": "en",
+        "message": "Home | :site",
+        "parameters": { "site": "Laravel" },
+        "expected": "Home | Laravel"
+    },
+    {
+        "description": "a message without plural forms ignores the count when choosing",
+        "locale": "en",
+        "message": "You have :count new messages",
+        "parameters": { "count": 1 },
+        "expected": "You have 1 new messages"
+    },
+    {
+        "description": "English uses the first form for one",
+        "locale": "en",
+        "message": "apple|apples",
+        "parameters": { "count": 1 },
+        "expected": "apple"
+    },
+    {
+        "description": "English uses the second form for zero",
+        "locale": "en",
+        "message": "apple|apples",
+        "parameters": { "count": 0 },
+        "expected": "apples"
+    },
+    {
+        "description": "English uses the second form for many",
+        "locale": "en",
+        "message": "apple|apples",
+        "parameters": { "count": 7 },
+        "expected": "apples"
+    },
+    {
+        "description": "English uses the second form for a fraction",
+        "locale": "en",
+        "message": "apple|apples",
+        "parameters": { "count": 1.5 },
+        "expected": "apples"
+    },
+    {
+        "description": "English uses the second form for minus one",
+        "locale": "en",
+        "message": "degree|degrees",
+        "parameters": { "count": -1 },
+        "expected": "degrees"
+    },
+    {
+        "description": "the count fills the :count placeholder of the chosen form",
+        "locale": "en",
+        "message": ":count apple|:count apples",
+        "parameters": { "count": 3 },
+        "expected": "3 apples"
+    },
+    {
+        "description": "whitespace around a form is trimmed",
+        "locale": "en",
+        "message": " apple | apples ",
+        "parameters": { "count": 2 },
+        "expected": "apples"
+    },
+    {
+        "description": "a region subtag uses the rule of its language",
+        "locale": "en_GB",
+        "message": "colour|colours",
+        "parameters": { "count": 1 },
+        "expected": "colour"
+    },
+    {
+        "description": "Czech uses the first form for one",
+        "locale": "cs",
+        "message": "jablko|jablka|jablek",
+        "parameters": { "count": 1 },
+        "expected": "jablko"
+    },
+    {
+        "description": "Czech uses the second form for two",
+        "locale": "cs",
+        "message": "jablko|jablka|jablek",
+        "parameters": { "count": 2 },
+        "expected": "jablka"
+    },
+    {
+        "description": "Czech uses the second form for four",
+        "locale": "cs",
+        "message": "jablko|jablka|jablek",
+        "parameters": { "count": 4 },
+        "expected": "jablka"
+    },
+    {
+        "description": "Czech uses the third form for five",
+        "locale": "cs",
+        "message": "jablko|jablka|jablek",
+        "parameters": { "count": 5 },
+        "expected": "jablek"
+    },
+    {
+        "description": "Czech uses the third form for zero",
+        "locale": "cs",
+        "message": "jablko|jablka|jablek",
+        "parameters": { "count": 0 },
+        "expected": "jablek"
+    },
+    {
+        "description": "Czech uses the third form for twenty-two",
+        "locale": "cs",
+        "message": "jablko|jablka|jablek",
+        "parameters": { "count": 22 },
+        "expected": "jablek"
+    },
+    {
+        "description": "Czech uses the third form for a fraction",
+        "locale": "cs",
+        "message": "jablko|jablka|jablek",
+        "parameters": { "count": 1.5 },
+        "expected": "jablek"
+    },
+    {
+        "description": "a hyphenated region subtag uses the rule of its language",
+        "locale": "cs-CZ",
+        "message": "jablko|jablka|jablek",
+        "parameters": { "count": 3 },
+        "expected": "jablka"
+    },
+    {
+        "description": "a missing form falls back to the first form",
+        "locale": "cs",
+        "message": ":count soubor|:count soubory",
+        "parameters": { "count": 5 },
+        "expected": "5 soubor"
+    },
+    {
+        "description": "Arabic uses the first form for zero",
+        "locale": "ar",
+        "message": "zero|one|two|few|many|other",
+        "parameters": { "count": 0 },
+        "expected": "zero"
+    },
+    {
+        "description": "Arabic uses the second form for one",
+        "locale": "ar",
+        "message": "zero|one|two|few|many|other",
+        "parameters": { "count": 1 },
+        "expected": "one"
+    },
+    {
+        "description": "Arabic uses the third form for two",
+        "locale": "ar",
+        "message": "zero|one|two|few|many|other",
+        "parameters": { "count": 2 },
+        "expected": "two"
+    },
+    {
+        "description": "Arabic uses the fourth form for three to ten",
+        "locale": "ar",
+        "message": "zero|one|two|few|many|other",
+        "parameters": { "count": 10 },
+        "expected": "few"
+    },
+    {
+        "description": "Arabic uses the fifth form for eleven to ninety-nine",
+        "locale": "ar",
+        "message": "zero|one|two|few|many|other",
+        "parameters": { "count": 11 },
+        "expected": "many"
+    },
+    {
+        "description": "Arabic uses the sixth form for a hundred",
+        "locale": "ar",
+        "message": "zero|one|two|few|many|other",
+        "parameters": { "count": 100 },
+        "expected": "other"
+    },
+    {
+        "description": "Arabic takes the last two digits for larger numbers",
+        "locale": "ar",
+        "message": "zero|one|two|few|many|other",
+        "parameters": { "count": 103 },
+        "expected": "few"
+    },
+    {
+        "description": "Arabic forms carry placeholders",
+        "locale": "ar",
+        "message": "لا كتب|كتاب واحد|كتابان|:count كتب|:count كتابًا|:count كتاب",
+        "parameters": { "count": 5 },
+        "expected": "5 كتب"
+    },
+    {
+        "description": "French uses the first form for zero",
+        "locale": "fr",
+        "message": ":count pomme|:count pommes",
+        "parameters": { "count": 0 },
+        "expected": "0 pomme"
+    },
+    {
+        "description": "Brazilian Portuguese uses the first form for zero",
+        "locale": "pt_BR",
+        "message": "maçã|maçãs",
+        "parameters": { "count": 0 },
+        "expected": "maçã"
+    },
+    {
+        "description": "European Portuguese uses the second form for zero",
+        "locale": "pt",
+        "message": "maçã|maçãs",
+        "parameters": { "count": 0 },
+        "expected": "maçãs"
+    },
+    {
+        "description": "a language without plurals always uses the first form",
+        "locale": "ja",
+        "message": ":count 個|:count 個以上",
+        "parameters": { "count": 9 },
+        "expected": "9 個"
+    },
+    {
+        "description": "an unknown locale always uses the first form",
+        "locale": "xx",
+        "message": "one|other",
+        "parameters": { "count": 9 },
+        "expected": "one"
+    },
+    {
+        "description": "an exact condition matches its value",
+        "locale": "en",
+        "message": "{0} No items|{1} One item|[2,*] :count items",
+        "parameters": { "count": 0 },
+        "expected": "No items"
+    },
+    {
+        "description": "an exact condition for one wins over the plural rule",
+        "locale": "en",
+        "message": "{0} No items|{1} One item|[2,*] :count items",
+        "parameters": { "count": 1 },
+        "expected": "One item"
+    },
+    {
+        "description": "an open-ended range matches values from its start",
+        "locale": "en",
+        "message": "{0} No items|{1} One item|[2,*] :count items",
+        "parameters": { "count": 25 },
+        "expected": "25 items"
+    },
+    {
+        "description": "a range open at the start matches values up to its end",
+        "locale": "en",
+        "message": "[*,0] Nothing|[1,5] A few|[6,*] Many",
+        "parameters": { "count": -4 },
+        "expected": "Nothing"
+    },
+    {
+        "description": "a closed range includes both ends",
+        "locale": "en",
+        "message": "[*,0] Nothing|[1,5] A few|[6,*] Many",
+        "parameters": { "count": 5 },
+        "expected": "A few"
+    },
+    {
+        "description": "spaces inside a range are allowed",
+        "locale": "en",
+        "message": "[1, 5] A few|[6, *] Many",
+        "parameters": { "count": 6 },
+        "expected": "Many"
+    },
+    {
+        "description": "whitespace after a condition is trimmed",
+        "locale": "en",
+        "message": "{0}   Empty|[1,*]   Full",
+        "parameters": { "count": 0 },
+        "expected": "Empty"
+    },
+    {
+        "description": "conditions are stripped when none matches and the plural rule decides",
+        "locale": "cs",
+        "message": "{1} :count položka|[2,4] :count položky|{5} :count položek",
+        "parameters": { "count": 8 },
+        "expected": "8 položek"
+    },
+    {
+        "description": "explicit ranges carry capitalised placeholders",
+        "locale": "en",
+        "message": "{0} :Name has nothing|[1,*] :Name has :count",
+        "parameters": { "count": 2, "name": "ada" },
+        "expected": "Ada has 2"
+    },
+    {
+        "description": "a condition that is not a number never matches, but its form keeps its position",
+        "locale": "en",
+        "message": "{none} Nothing|Something|Things",
+        "parameters": { "count": 1 },
+        "expected": "Nothing"
+    }
+]

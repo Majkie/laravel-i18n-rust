@@ -1,0 +1,6 @@
+{
+    "title": "Shop",
+    "greeting": "Hello, :name",
+    "items": ":count item|:count items",
+    "ranges": "{0} Nothing|[1,*] Something"
+}

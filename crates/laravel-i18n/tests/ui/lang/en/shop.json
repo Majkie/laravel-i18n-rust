@@ -1,0 +1,8 @@
+{
+    "welcome": "Welcome",
+    "greeting": "Hello, :name",
+    "items": ":count item|:count items",
+    "header": {
+        "title": ":Store by :OWNER"
+    }
+}
