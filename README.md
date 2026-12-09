@@ -55,17 +55,11 @@ Use `@laravel-i18n/vue` or `@laravel-i18n/svelte` in place of the React adapter.
 | `packages/vite` | `@laravel-i18n/vite` | The Vite plugin that builds the language chunks. |
 | `packages/react`, `packages/vue`, `packages/svelte` | `@laravel-i18n/react`, `vue`, `svelte` | The framework adapters. |
 
-The repository root is a Laravel for Rust application that uses the crate and the packages from the workspace. It is the playground for developing them.
-
 ## Development
 
 ```shell
 npm install          # also builds the packages into packages/*/dist
-cp .env.example .env
-npm run dev          # the playground: server, queue worker and Vite
 ```
-
-After changing a package's source, run `npm run build:packages` so that the playground picks it up.
 
 ```shell
 cargo test --workspace

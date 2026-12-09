@@ -11,11 +11,7 @@
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
         "types": ["vite/client", "node"],
-        "paths": {
-            "@/*": ["./resources/js/*"]
-        },
         "allowImportingTsExtensions": true,
         "erasableSyntaxOnly": true
-    },
-    "include": ["resources/js/**/*.ts", "resources/js/**/*.tsx", "vite.config.ts"]
+    }
 }
