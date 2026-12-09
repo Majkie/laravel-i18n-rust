@@ -6,7 +6,6 @@ rust-version = "1.99"
 description = "Localization for Laravel for Rust: one lang/ directory for the backend and the Inertia frontend, with keys checked at compile time."
 license = "MIT"
 repository = "https://github.com/Majkie/laravel-i18n-rust"
-homepage = "https://github.com/Majkie/laravel-i18n-rust"
 documentation = "https://docs.rs/laravel-i18n"
 readme = "README.md"
 keywords = ["laravel", "i18n", "localization", "translation", "inertia"]

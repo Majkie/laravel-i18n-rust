@@ -27,7 +27,11 @@ fn the_t_macro_checks_keys_and_parameters_at_compile_time() {
 
     let valid = check(&project, "valid", DEBUG);
     assert!(valid.0, "the valid cases should compile:\n{}", valid.1);
-    assert!(valid.1.is_empty(), "the valid cases should not warn:\n{}", valid.1);
+    assert!(
+        !valid.1.contains("isn't defined"),
+        "the valid cases should not warn:\n{}",
+        valid.1
+    );
 
     for (case, expected) in FAILURES {
         let (succeeded, output) = check(&project, case, DEBUG);

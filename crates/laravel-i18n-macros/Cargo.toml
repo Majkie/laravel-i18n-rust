@@ -6,7 +6,6 @@ rust-version = "1.99"
 description = "Procedural macros for laravel-i18n: the compile-time checked t! macro and embed!."
 license = "MIT"
 repository = "https://github.com/Majkie/laravel-i18n-rust"
-homepage = "https://github.com/Majkie/laravel-i18n-rust"
 documentation = "https://docs.rs/laravel-i18n"
 keywords = ["laravel", "i18n", "localization", "translation"]
 categories = ["internationalization", "localization"]
