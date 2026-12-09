@@ -20,3 +20,4 @@ node_modules
 Thumbs.db
 dist
 .env.herd-services.bak
+/database/*.sqlite*
